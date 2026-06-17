@@ -16,6 +16,9 @@ This project meets **all mandatory requirements** for the Digital Heroes trial t
 6. **✅ Added to portfolio** - Ready to be added to personal portfolio
 7. **✅ ₹0 spent** - No paid subscriptions used anywhere in the development process
 
+#### Note: 
+One of my previous projects(https://you-tube-playlist-duration-tracker.vercel.app/) is already hosted on Vercel, so I used Netlify for this deployment to keep projects separated across platforms. Hope this does not become a hurdle in evaluation.
+
 ## 🚀 What This Tool Does
 
 A domain availability checker that I've personally needed when brainstorming domain names for projects. I've often used similar tools to quickly check if a domain idea is available without going through complex registrars. This tool simplifies that process by providing instant availability status along with comprehensive domain information.
