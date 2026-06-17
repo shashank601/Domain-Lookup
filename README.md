@@ -22,7 +22,15 @@ A domain availability checker that I've personally needed when brainstorming dom
 
 ## Product Walkthrough
 
-
+### Availability Check Screen
+<table>
+  <tr>
+    <td><img width="400" alt="Screenshot 2026-06-17 125443" src="https://github.com/user-attachments/assets/8a965575-c25f-44e3-8dd8-b092c10c8a7c" />
+</td>
+    <td><img width="400" alt="Screenshot 2026-06-17 125514" src="https://github.com/user-attachments/assets/9abd10d3-2c64-4b71-9a16-1884e48d7c74" />
+</td>
+  </tr>
+</table> 
 
 ## 🛠 Tech Stack
 ### APIs Used
@@ -151,8 +159,7 @@ I chose to build a domain availability checker because:
 
 - Rate limiting implemented to prevent API abuse
 - Environment variables used for sensitive credentials
-- CORS configured for development
-- No secrets committed to repository
+
 
 ## 📧 Contact
 
