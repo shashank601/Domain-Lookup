@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Domain Lookup</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black min-h-screen">
+    <div class="container mx-auto px-8 py-16">
+        <h1 class="text-7xl font-bold text-center text-orange-500 mb-4">Domain Lookup</h1>
+        <h1 class="text-3xl text-center text-gray-400 mb-2">shashank</h1>
+        <h1 class="text-xl text-center text-gray-500 mb-8">shashank3fr@gmail.com</h1>
+
+        <div class="text-center mb-12">
+            <a href="https://digitalheroesco.com/" target="_blank" class="text-orange-400 text-lg rounded-full border px-6 border-orange-500 hover:text-orange-300 transition-colors">Built for Digital Heroes</a>
+        </div>
+        
+        <h2 class="text-2xl font-semibold text-center text-gray-300 mb-12">Enter a domain name to check its availability</h2>
+        
+        <div class="flex flex-col items-center">
+            <div class="w-full max-w-3xl">
+                <input class="w-full border-4 border-orange-500 bg-gray-900 text-white text-2xl px-8 py-6 focus:outline-none focus:ring-4 focus:ring-orange-500 placeholder-gray-500" id="domain" placeholder="google.com">
+                <button class="w-full bg-orange-500 text-white text-2xl px-8 py-6 mt-6 font-bold hover:bg-orange-600 transition-colors" onclick="lookup()">Check Availability</button>
+            </div>
+
+            <div id="result" class="mt-12 w-full max-w-3xl"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        async function lookup() {
+            const domain =
+                document.getElementById("domain").value;
+
+            try {
+                const response = await axios.get(
+                    `http://localhost:3000/availability?domain=${domain}`
+                );
+
+                const data = response.data;
+                
+                let html = `
+                    <div class="bg-gray-900 border-4 border-orange-500 p-10 shadow-xl">
+                        <h3 class="text-4xl font-bold text-orange-500 mb-6">${data.domain}</h3>
+                        
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl">Status:</span>
+                            <span class="ml-4 px-6 py-3 text-white text-xl font-bold ${data.available ? 'bg-green-600' : 'bg-red-600'}">${data.available ? 'Available' : 'Not Available'}</span>
+                        </div>
+                `;
+
+                if (data.registrar) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl">Registrar:</span>
+                            <span class="ml-4 text-white text-xl">${data.registrar}</span>
+                        </div>
+                    `;
+                }
+
+                if (data.registeredAt) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl">Registered:</span>
+                            <span class="ml-4 text-white text-xl">${new Date(data.registeredAt).toLocaleDateString()}</span>
+                        </div>
+                    `;
+                }
+
+                if (data.expiresAt) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl">Expires:</span>
+                            <span class="ml-4 text-white text-xl">${new Date(data.expiresAt).toLocaleDateString()}</span>
+                        </div>
+                    `;
+                }
+
+                if (data.lastUpdatedAt) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl">Last Updated:</span>
+                            <span class="ml-4 text-white text-xl">${new Date(data.lastUpdatedAt).toLocaleDateString()}</span>
+                        </div>
+                    `;
+                }
+
+                if (data.nameservers && data.nameservers.length > 0) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl block mb-4">Nameservers:</span>
+                            <div class="flex flex-wrap gap-4">
+                    `;
+                    data.nameservers.forEach(ns => {
+                        html += `<span class="px-6 py-3 bg-orange-500 text-white text-lg font-bold shadow-lg hover:shadow-xl transition-shadow">${ns}</span>`;
+                    });
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (data.statuses && data.statuses.length > 0) {
+                    html += `
+                        <div class="mb-6">
+                            <span class="text-gray-400 text-xl block mb-4">Statuses:</span>
+                            <div class="flex flex-wrap gap-4">
+                    `;
+                    data.statuses.forEach(status => {
+                        html += `<span class="px-6 py-3 bg-gray-700 text-white text-lg font-bold shadow-lg hover:shadow-xl transition-shadow">${status}</span>`;
+                    });
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (data.definitive !== undefined) {
+                    html += `
+                        <div class="mt-8 pt-8 border-t-2 border-gray-700">
+                            <span class="text-gray-400 text-xl">Definitive:</span>
+                            <span class="ml-4 text-white text-xl">${data.definitive ? 'Yes' : 'No'}</span>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+                
+                document.getElementById("result").innerHTML = html;
+
+            } catch (error) {
+                console.error(error);
+
+                document.getElementById("result").innerHTML = `
+                    <div class="bg-gray-900 border-4 border-red-500 p-10 shadow-xl">
+                        <h3 class="text-3xl font-bold text-red-500">Request failed</h3>
+                        <p class="text-gray-400 text-xl mt-4">Please try again</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
