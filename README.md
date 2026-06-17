@@ -11,7 +11,7 @@ This project meets **all mandatory requirements** for the Digital Heroes trial t
 1. **✅ Tool works and gives correct output** - The domain checker provides real-time availability data using GoDaddy API and RDAP
 2. **✅ "Built for Digital Heroes" button** - Exact button label linking to https://digitalheroesco.com (visible on the page)
 3. **✅ Full name and email visible** - "shashank" and "shashank3fr@gmail.com" clearly displayed on the page
-4. **✅ Deployed on Vercel free plan** - Ready for deployment with zero cost
+4. **✅ Deployed on Netlify free plan** - Ready for deployment with zero cost
 5. **✅ Public GitHub repo** - Code is hosted publicly on GitHub
 6. **✅ Added to portfolio** - Ready to be added to personal portfolio
 7. **✅ ₹0 spent** - No paid subscriptions used anywhere in the development process
@@ -20,7 +20,14 @@ This project meets **all mandatory requirements** for the Digital Heroes trial t
 
 A domain availability checker that I've personally needed when brainstorming domain names for projects. I've often used similar tools to quickly check if a domain idea is available without going through complex registrars. This tool simplifies that process by providing instant availability status along with comprehensive domain information.
 
+## Product Walkthrough
+
+
+
 ## 🛠 Tech Stack
+### APIs Used
+- **GoDaddy API** - Domain availability checking
+- **RDAP** - Registration Data Access Protocol for detailed domain information
 
 ### Backend
 - **Node.js** - Runtime environment
@@ -36,23 +43,8 @@ A domain availability checker that I've personally needed when brainstorming dom
 - **Axios** - HTTP client for API requests
 - **Vanilla JavaScript** - Functionality
 
-### APIs Used
-- **GoDaddy API** - Domain availability checking
-- **RDAP** - Registration Data Access Protocol for detailed domain information
 
-## 🎨 Design Features
 
-- **Color Scheme**: Orange (#f97316) and Black (#000000)
-- **Modern dark theme** with professional orange accents
-- **Responsive design** that works on all screen sizes
-- **Tag-style buttons** with square corners and shadows
-- **Structured result display** showing:
-  - Availability status with color-coded badges
-  - Registrar information
-  - Registration and expiration dates
-  - Last updated timestamp
-  - Nameservers as interactive tags
-  - Domain statuses as clickable badges
 
 ## 📋 Features
 
@@ -105,32 +97,32 @@ A domain availability checker that I've personally needed when brainstorming dom
 
 ### Frontend Setup
 
-1. Open `client/client.html` in your browser
+1. Open `client/index.html` in your browser
 2. Enter a domain name (e.g., `google.com`)
 3. Click "Check Availability" to see the results
 
-## 🌐 Deployment to Vercel (Free)
+## 🌐 Deployment to Netlify (Free)
 
 ### Deployment Steps
 
 1. **Push code to GitHub** (public repository)
-2. **Connect to Vercel**:
-   - Sign up for free Vercel account
+2. **Connect to Netlify**:
+   - Sign up for free Netlify account
    - Import your GitHub repository
    - Configure build settings if needed
-3. **Deploy** - Vercel will deploy your app automatically
-4. **Environment Variables** - Add your GoDaddy API credentials in Vercel dashboard
+3. **Deploy** - Netlify will deploy your app automatically
+4. **Environment Variables** - Add your GoDaddy API credentials in Netlify dashboard
 
 ### Note on Backend Deployment
-This project uses a Node.js backend. For full Vercel deployment, you may need to:
-- Configure Vercel serverless functions
+This project uses a Node.js backend. For full Netlify deployment, you may need to:
+- Configure Netlify serverless functions
 - Or use a hosting service that supports Node.js backends
-- The frontend can be deployed separately to Vercel
+- The frontend can be deployed separately to Netlify
 
 ## 💰 Cost Breakdown
 
 - **Development**: ₹0 (all tools used are free)
-- **Hosting**: ₹0 (Vercel free plan)
+- **Hosting**: ₹0 (Netlify free plan)
 - **API Usage**: Free tier GoDaddy API
 - **Total Project Cost**: ₹0
 
@@ -138,7 +130,7 @@ This project uses a Node.js backend. For full Vercel deployment, you may need to
 
 When submitting to Digital Heroes, include:
 
-- [x] Live tool URL (Vercel)
+- [x] Live tool URL (Netlify)
 - [x] GitHub repo link (public)
 - [x] Full name: shashank
 - [x] Email: shashank3fr@gmail.com
@@ -154,13 +146,6 @@ I chose to build a domain availability checker because:
 - It demonstrates API integration and real-time data handling
 - It's genuinely useful for developers and entrepreneurs
 
-## 📝 Usage Example
-
-1. Start the backend server: `cd backend && npm start`
-2. Open `client/client.html` in your browser
-3. Enter a domain like `example.com`
-4. Click "Check Availability"
-5. View comprehensive domain information including availability, registrar, dates, and nameservers
 
 ## 🔒 Security Notes
 
